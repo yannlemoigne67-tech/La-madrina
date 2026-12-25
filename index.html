@@ -3,10 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>La Madrina — Restaurant Italien à Nouasseur, Casablanca</title>
-  <meta name="description" content="La Madrina, restaurant italien à Nouasseur (Casablanca) : pizzas, pâtes, risottos et desserts. Ouvert tous les jours de 12h00 à 23h30." />
-  <link rel="stylesheet" href="style.css?v=4" />
-  <link rel="stylesheet" href="carte.css?v=1" />
+
+  <!-- Titre de l'onglet et de Google -->
+  <title>La Madrina — Restaurant italien à Nouasseur, Casablanca</title>
+  <!-- Texte sous le titre dans Google -->
+  <meta name="description" content="Restaurant italien à Nouasseur (Casablanca) : pizzas, pâtes, risottos et desserts. Ouvert tous les jours de 12h00 à 23h30. Découvrez la carte et réservez votre table." />
+  <link rel="canonical" href="https://VOTRE-DOMAINE/" />
+  <meta name="theme-color" content="#430107" />
+
+  <!-- Logo de l'onglet (favicon) -->
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Aperçu du lien (WhatsApp, Facebook, Instagram, LinkedIn…) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="La Madrina" />
+  <meta property="og:title" content="La Madrina · Restaurant italien à Nouasseur, Casablanca" />
+  <meta property="og:description" content="Pizzas, pâtes, risottos et desserts. Ouvert tous les jours de 12h00 à 23h30. Découvrez la carte et réservez." />
+  <meta property="og:url" content="https://VOTRE-DOMAINE/" />
+  <meta property="og:image" content="https://VOTRE-DOMAINE/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pizza napolitaine au basilic, poivrons et champignons du restaurant italien La Madrina" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="La Madrina · Restaurant italien à Nouasseur, Casablanca" />
+  <meta name="twitter:description" content="Pizzas, pâtes, risottos et desserts. Ouvert tous les jours de 12h00 à 23h30." />
+  <meta name="twitter:image" content="https://VOTRE-DOMAINE/og-image.jpg" />
+
+  <!-- Données structurées pour Google (fiche restaurant) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "La Madrina",
+    "description": "Restaurant italien à Nouasseur (Casablanca) : pizzas, pâtes, risottos et desserts.",
+    "servesCuisine": "Italienne",
+    "priceRange": "50-100 MAD",
+    "url": "https://VOTRE-DOMAINE/",
+    "image": "https://VOTRE-DOMAINE/og-image.jpg",
+    "hasMenu": "https://VOTRE-DOMAINE/#menu-section",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Résidence La Perle 4, Immeuble 2",
+      "addressLocality": "Nouasseur",
+      "addressRegion": "Casablanca",
+      "addressCountry": "MA"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "12:00",
+      "closes": "23:30"
+    }]
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="carte.css?v=2" />
+  <style>
+    /* Titre de la vidéo sur mobile (un seul <h1> par page : voir plus bas) */
+    @media (max-width: 860px) {
+      .stage-overlay-mobile .stage-title { font-size: 1.5rem; font-weight: 700; line-height: 1.15; margin-top: 4px; color: #FFEFEF; }
+    }
+    /* Carte lisible dès le chargement (avant que le classeur s'active) et sans JavaScript */
+    .carte-static { display: grid; gap: 28px; }
+    .carte-static h3 { font-size: 1.25rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .carte-static ul { list-style: none; }
+    .carte-static li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .cs-name { font-weight: 650; }
+    .cs-price { color: var(--accent); font-weight: 700; margin-left: 10px; }
+    .cs-desc { display: block; color: var(--muted); font-size: 0.9rem; }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
@@ -16,7 +86,7 @@
     <div class="header-inner">
       <a href="#" class="logo" aria-label="Accueil La Madrina">
         <span class="logo-badge">
-          <img src="logo-madrina.jpg" alt="Logo La Madrina Restaurant" class="logo-img" onerror="this.style.display='none'" />
+          <img src="logo-madrina.jpg" alt="" width="98" height="24" class="logo-img" onerror="this.style.display='none'" />
         </span>
         <span>La Madrina</span>
       </a>
@@ -44,18 +114,20 @@
   </header>
 
   <main id="main-content">
-    <!-- Section Scroll + Canvas -->
-    <section class="scroll-stage-wrapper" id="scroll-experience">
+    <h1 class="sr-only">La Madrina — Restaurant italien à Nouasseur, Casablanca</h1>
+
+    <!-- Section Scroll + Canvas (3 étapes : salle, pizzas, salades) -->
+    <section class="scroll-stage-wrapper" id="scroll-experience" style="height: 590vh">
       <div class="sticky-stage">
         <div class="stage-grid">
           <div class="vertical-frame">
-            <canvas id="dishCanvas" width="720" height="1280" role="img" aria-label="Séquence visuelle de la salle et des plats de La Madrina"></canvas>
+            <canvas id="dishCanvas" width="720" height="1280" role="img" aria-label="Visite en images du restaurant La Madrina : la salle, puis une pizza et une salade servies à table"></canvas>
 
             <!-- Texte sur la vidéo (mobile uniquement) -->
             <div class="stage-overlay-mobile" id="stageCaption">
-              <span class="step-tag" id="stageTag">01 · L'ambiance</span>
-              <h1 id="stageTitle">Bienvenue à La Madrina</h1>
-              <p id="stageDesc">Nouasseur, Casablanca · Ouvert tous les jours de 12h00 à 23h30.</p>
+              <span class="step-tag" id="stageTag">01 · Salle &amp; Ambiance</span>
+              <p class="stage-title" id="stageTitle">La Madrina</p>
+              <p id="stageDesc">Table italienne chaleureuse à Nouasseur · 12h00 – 23h30.</p>
               <span class="scroll-hint">Faites défiler ↓</span>
             </div>
           </div>
@@ -63,13 +135,13 @@
           <!-- Texte à côté de la vidéo (PC), sans carte -->
           <div class="stage-side-panel">
             <p class="place-line">Nouasseur, Casablanca · 12h00 – 23h30</p>
-            <span class="step-tag" id="sideTag">01 · L'ambiance</span>
-            <h2 id="sideTitle">Bienvenue à La Madrina</h2>
-            <p class="side-desc" id="sideDesc">Coin italien cosy au cœur de Nouasseur. Faites défiler doucement pour découvrir la salle et les plats de la carte.</p>
+            <span class="step-tag" id="sideTag">01 · Salle &amp; Ambiance</span>
+            <h2 id="sideTitle">La Madrina</h2>
+            <p class="side-desc" id="sideDesc">Table italienne chaleureuse à Nouasseur · 12h00 – 23h30.</p>
 
-            <div class="step-progress" id="stepProgress" role="progressbar" aria-label="Progression de la visite" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
-              <div class="segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
-              <span class="step-count" id="stepCount">01 / 04</span>
+            <div class="step-progress" id="stepProgress" role="progressbar" aria-label="Progression de la visite" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+              <div class="segs" style="grid-template-columns: repeat(3, 1fr)"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+              <span class="step-count" id="stepCount">01 / 03</span>
             </div>
 
             <div class="panel-actions">
@@ -82,7 +154,7 @@
       </div>
     </section>
 
-    <!-- La Carte : classeur interactif -->
+    <!-- La Carte : classeur interactif (le contenu est déjà dans la page, le classeur le remplace au chargement) -->
     <section class="section container" id="menu-section">
       <div class="section-head menu-head">
         <div>
@@ -97,8 +169,120 @@
         </div>
       </div>
 
-      <div class="carte" id="carte" role="region" aria-label="La carte du restaurant, à feuilleter" tabindex="0"></div>
-      <noscript><p>Activez JavaScript pour feuilleter la carte.</p></noscript>
+      <div class="carte" id="carte" role="region" aria-label="La carte du restaurant, à feuilleter" tabindex="0">
+        <div class="carte-static">
+        <section>
+        <h3>Bruschettas</h3>
+        <ul>
+          <li><span class="cs-name">Tomate, Mozza, Pesto</span><span class="cs-price">25 DH</span><span class="cs-desc">Pain grillé doré garni de tomates, mozzarella fondante et pesto.</span></li>
+          <li><span class="cs-name">Trio</span><span class="cs-price">50 DH</span><span class="cs-desc">Assortiment bruschetta : thon, légumes grillés et jambon.</span></li>
+          <li><span class="cs-name">Salmone</span><span class="cs-price">40 DH</span><span class="cs-desc">Bruschetta garnie au saumon pour une entrée fraîche.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Antipasti</h3>
+        <ul>
+          <li><span class="cs-name">Cannelloni Ricotta et Épinards (2 pcs)</span><span class="cs-price">30 DH</span><span class="cs-desc">Sauce blanche, ricotta, épinards et parmesan.</span></li>
+          <li><span class="cs-name">Cannelloni Bolognaise (2 pcs)</span><span class="cs-price">35 DH</span><span class="cs-desc">Sauce tomate, viande hachée, mozzarella et parmesan.</span></li>
+          <li><span class="cs-name">Caesar Poulet</span><span class="cs-price">50 DH</span><span class="cs-desc">Salade, croûtons, poulet, anchois, œufs de caille, parmesan et sauce césar.</span></li>
+          <li><span class="cs-name">Caesar Gambas</span><span class="cs-price">55 DH</span><span class="cs-desc">Salade, croûtons, gambas, anchois, œufs de caille, parmesan et sauce césar.</span></li>
+          <li><span class="cs-name">La Madrina</span><span class="cs-price">55 DH</span><span class="cs-desc">Trio de quinoa, avocat, mangue, gambas, parmesan, roquette, tomate cerise, vinaigrette mangue et crème balsamique.</span></li>
+          <li><span class="cs-name">Salade Burrata</span><span class="cs-price">75 DH</span><span class="cs-desc">Salade verte, burrata, poivrons grillés, aubergine, courgette, tomates séchées, noix, champignons, roquette, pesto et crème balsamique.</span></li>
+          <li><span class="cs-name">Caprese</span><span class="cs-price">50 DH</span><span class="cs-desc">Mozzarella fraîche, tomate, stracciatella, anchois, pignons de pin et sauce pesto.</span></li>
+          <li><span class="cs-name">La Toscane</span><span class="cs-price">40 DH</span><span class="cs-desc">Salade, tomate, aubergine, courgettes, poivrons, champignons, mozzarella, oignons et pesto. Servi avec salade maison.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Panuozzo</h3>
+        <ul>
+          <li><span class="cs-name">Panuozzo Viande Hachée</span><span class="cs-price">55 DH</span><span class="cs-desc">Tomate, légumes grillés, champignons, cheddar et sauce maison.</span></li>
+          <li><span class="cs-name">Panuozzo Pollo</span><span class="cs-price">55 DH</span><span class="cs-desc">Tomate, légumes grillés, champignons, cheddar et sauce maison.</span></li>
+          <li><span class="cs-name">Panuozzo Jambon</span><span class="cs-price">50 DH</span><span class="cs-desc">Charcuterie de volaille, fromage emmental, épinards, fromage blanc, roquette et sauce aïoli.</span></li>
+          <li><span class="cs-name">Panuozzo Tono</span><span class="cs-price">55 DH</span><span class="cs-desc">Tomate, poivrons, oignons, olive noire, fromage blanc et sauce pesto.</span></li>
+          <li><span class="cs-name">Panuozzo Primavera</span><span class="cs-price">45 DH</span><span class="cs-desc">Tomate, aubergine, courgette, mozzarella, roquette et sauce pesto.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Risotto</h3>
+        <ul>
+          <li><span class="cs-name">Risotto À la Truffe</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce crème champignons, parmesan, crème de truffe et tomate cerise.</span></li>
+          <li><span class="cs-name">Risotto Pollo</span><span class="cs-price">70 DH</span><span class="cs-desc">Crème parmesan, poulet, champignons et ciboulette.</span></li>
+          <li><span class="cs-name">Risotto Maré</span><span class="cs-price">80 DH</span><span class="cs-desc">Sauce rosée gambas, calamars, moules, parmesan et roquette.</span></li>
+          <li><span class="cs-name">Risotto Salmone</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce rosée, saumon fumé, parmesan et aneth.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Pizzas</h3>
+        <ul>
+          <li><span class="cs-name">Pizza Margherita</span><span class="cs-price">35 DH</span><span class="cs-desc">Sauce tomate, mozzarelle et pesto.</span></li>
+          <li><span class="cs-name">Pizza Caprese</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, stracciatella, parmesan, pignons de pin et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza 4 Fromaggi</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, parmesan, ricotta et bleu.</span></li>
+          <li><span class="cs-name">Pizza Burrata</span><span class="cs-price">80 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, burrata, roquette, tomate cerise, pesto et crème balsamique.</span></li>
+          <li><span class="cs-name">Pizza Verdura</span><span class="cs-price">50 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, courgette, aubergine, tomate cerise, épinard, roquette et pesto.</span></li>
+          <li><span class="cs-name">Pizza Regina</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, jambon, champignons et sauce pesto.</span></li>
+          <li><span class="cs-name">Pizza La Madrina</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, gorgonzola, épinards, champignons et pignons de pin.</span></li>
+          <li><span class="cs-name">Pizza Greck</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, fromage feta, tomates séchées, épinards et champignons.</span></li>
+          <li><span class="cs-name">Pizza Pollo</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, blanc de poulet, champignons, oignons et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza Peppéroni</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, peppéroni, champignons, ricotta et sauce crème balsamique.</span></li>
+          <li><span class="cs-name">Pizza Carnivora</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, viande hachée, champignons, oignons et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza Tonato</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, thon, oignons, olive noire et pesto.</span></li>
+          <li><span class="cs-name">Pizza Marinara</span><span class="cs-price">70 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, gambas, calamars, moules et pesto.</span></li>
+          <li><span class="cs-name">Pizza Salmone</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, saumon fumé et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza Tartufo</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, crème de truffe, champignons et roquette.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Plats Chauds</h3>
+        <ul>
+          <li><span class="cs-name">Émincé de Poulet à l'Ancienne</span><span class="cs-price">69 DH</span><span class="cs-desc">Servi avec garnitures.</span></li>
+          <li><span class="cs-name">Poulet Parmigiana</span><span class="cs-price">79 DH</span><span class="cs-desc">Servi avec garnitures.</span></li>
+          <li><span class="cs-name">Émincé de Bœuf</span><span class="cs-price">89 DH</span><span class="cs-desc">Servi avec garnitures.</span></li>
+          <li><span class="cs-name">Pavé de Saumon</span><span class="cs-price">99 DH</span><span class="cs-desc">Servi avec garnitures.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Pâtes</h3>
+        <ul>
+          <li><span class="cs-name">Spaghetti Bolognaise</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, viande hachée, parmesan et basilic.</span></li>
+          <li><span class="cs-name">Spaghetti Aglio</span><span class="cs-price">45 DH</span><span class="cs-desc">Légumes grillés, huile d'olive, ail, parmesan et basilic.</span></li>
+          <li><span class="cs-name">Penne Carbonara</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce blanche, jambon, champignons, épinards et parmesan.</span></li>
+          <li><span class="cs-name">Rigatoni Pesto Bacon</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce crème pesto, bacon de bœuf, croûtons, parmesan et ciboulette.</span></li>
+          <li><span class="cs-name">Penne Pollo</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce crème champignons, poulet, parmesan et noix de muscade.</span></li>
+          <li><span class="cs-name">Penne Pesto Gambas</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce crème pesto, gambas et parmesan.</span></li>
+          <li><span class="cs-name">Rigatoni Quatro Fromaggi à la Truffe</span><span class="cs-price">70 DH</span><span class="cs-desc">Sauce blanche, crème de truffe, gorgonzola, gruyère, parmesan et bleu.</span></li>
+          <li><span class="cs-name">Tagliatelles La Madrina</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, ricotta, épinards, fromage bleu et pignons de pin.</span></li>
+          <li><span class="cs-name">Linguini Scampi &amp; Salmon</span><span class="cs-price">85 DH</span><span class="cs-desc">Sauce blanche, gambas, saumon fumé, épinards, ail et ciboulette.</span></li>
+          <li><span class="cs-name">Spaghetti à l'Encre de Seiche aux Gambas</span><span class="cs-price">70 DH</span><span class="cs-desc">Gambas, dés de tomates, huile d'olive, ail, parmesan et ciboulette.</span></li>
+          <li><span class="cs-name">Linguini Frutti Mare</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce blanche, gambas, calamars, moules et parmesan.</span></li>
+          <li><span class="cs-name">Tagliatelles Gamberretti</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce tomate, gambas, parmesan, persil, ciboulette et ail.</span></li>
+          <li><span class="cs-name">Linguini Salmone</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce rosée, saumon fumé, épinards et parmesan.</span></li>
+          <li><span class="cs-name">Fusilli Thon</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, thon, olive noire et parmesan.</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Jus &amp; Boissons</h3>
+        <ul>
+          <li><span class="cs-name">Limoncello</span><span class="cs-price">23 DH</span><span class="cs-desc">Citron, menthe, miel, cassonade et eau minérale.</span></li>
+          <li><span class="cs-name">Zenzero</span><span class="cs-price">25 DH</span><span class="cs-desc">Gingembre, citron et miel.</span></li>
+          <li><span class="cs-name">Vitamines A C E</span><span class="cs-price">30 DH</span><span class="cs-desc">Orange, citron et carotte.</span></li>
+          <li><span class="cs-name">Jus d'Orange</span><span class="cs-price">18 DH</span><span class="cs-desc">Jus d'orange frais.</span></li>
+          <li><span class="cs-name">Jus de Carotte</span><span class="cs-price">18 DH</span><span class="cs-desc">Jus de carotte.</span></li>
+          <li><span class="cs-name">Jus de Fruit</span><span class="cs-price">~20 DH</span><span class="cs-desc">Jus de fruit.</span></li>
+          <li><span class="cs-name">Sodas · Orangina · Café Espresso</span><span class="cs-price">12–16 DH</span><span class="cs-desc">Sodas (15 DH), Orangina (16 DH), Oulmes &amp; Sidi Ali 50cl (12 DH), Café espresso (15 DH).</span></li>
+        </ul>
+        </section>
+        <section>
+        <h3>Desserts</h3>
+        <ul>
+          <li><span class="cs-name">Panna Cotta</span><span class="cs-price">25 DH</span><span class="cs-desc">Dessert italien crémeux.</span></li>
+          <li><span class="cs-name">Tiramisu</span><span class="cs-price">30 DH</span><span class="cs-desc">Tiramisu classique.</span></li>
+          <li><span class="cs-name">Fondant au Chocolat</span><span class="cs-price">40 DH</span><span class="cs-desc">Servi avec une boule vanille.</span></li>
+          <li><span class="cs-name">Tarte Fine aux Pommes</span><span class="cs-price">40 DH</span><span class="cs-desc">Servie avec une boule vanille.</span></li>
+          <li><span class="cs-name">Tiramisu Crumble Nutella</span><span class="cs-price">~35 DH</span><span class="cs-desc">Tiramisu avec crumble et Nutella.</span></li>
+        </ul>
+        </section>
+        </div>
+      </div>
     </section>
 
     <!-- Contact & Réservation -->
@@ -153,7 +337,7 @@
   <footer class="site-footer container">
     <div class="footer-brand">
       <span class="logo-badge logo-badge--sm">
-        <img src="logo-madrina.jpg" alt="Logo La Madrina" class="footer-logo-img" onerror="this.style.display='none'" />
+        <img src="logo-madrina.jpg" alt="Logo La Madrina" width="98" height="24" class="footer-logo-img" onerror="this.style.display='none'" />
       </span>
       <p>La Madrina · Nouasseur, Casablanca · Mis à jour le <span id="lastUpdated"></span></p>
     </div>
@@ -181,7 +365,7 @@
     <a href="#contact-section" class="float-btn wa-btn">Réserver</a>
   </div>
 
-  <script src="script.js?v=4"></script>
-  <script src="carte.js?v=1"></script>
+  <script src="script.js?v=5"></script>
+  <script src="carte.js?v=2"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
    2. Déclare-les ci-dessous :
       • CATEGORY_PHOTOS : grande photo sur la page de gauche d'une catégorie
         (plusieurs photos = une par page de la catégorie, dans l'ordre)
+      • PHOTO_ALT : phrase qui décrit la photo (lue par Google et les lecteurs d'écran)
       • DISH_PHOTOS : petite vignette à côté d'un plat (clic = photo en grand)
       La clé doit être exactement le nom du plat tel qu'il est écrit dans la carte.
    Sans photo, la page affiche un joli panneau bordeaux avec le nom de la catégorie.
@@ -26,6 +27,29 @@
     pates: ["pates.png"],
     // boissons: ["boissons.png"],
     desserts: ["desserts.png"],
+  };
+
+  // Texte alternatif : décris ce qu'on VOIT sur la photo (une phrase, sans « image de »)
+  const PHOTO_ALT = {
+    "sommaire.jpg": "La salle du restaurant La Madrina avec ses banquettes et ses tables en bois",
+    "bruschettas.png": "Pain grillé au pesto servi avec une salade de roquette et de tomates cerises",
+    "antipasti.png": "Salade de burrata, noix et roquette dans une assiette blanche",
+    "panuozzo.png": "Salade de bresaola, mozzarella, tomates cerises et pignons sur une assiette verte",
+    "risotto.png": "Risotto aux noix, tomates cerises et roquette dans une assiette creuse",
+    "pizzas.png": "Pizza napolitaine au basilic, poivrons rouges et champignons sur une table farinée",
+    "plats-chauds.png": "Poulet gratiné avec purée, julienne de légumes et roquette, vu du dessus",
+    "pates.png": "Tagliatelles au parmesan et à l'aneth enroulées sur une fourchette au-dessus de l'assiette",
+    "desserts.png": "Part de tiramisu saupoudrée de cacao sur une assiette blanche",
+  };
+
+  // Cadrage des photos quand la page est plus étroite que l'image (ex. mobile) : "x% y%"
+  const PHOTO_FOCUS = {
+    "risotto.png": "50% 58%",
+    "pates.png": "50% 45%",
+    "antipasti.png": "50% 78%",
+    "plats-chauds.png": "50% 50%",
+    "bruschettas.png": "50% 55%",
+    "panuozzo.png": "50% 55%",
   };
 
   const DISH_PHOTOS = {
@@ -65,7 +89,7 @@
 
   function photoHTML(src, label) {
     if (!src) return `<div class="pg-photo is-empty" data-label="${esc(label)}"></div>`;
-    return `<div class="pg-photo" data-label="${esc(label)}"><img src="${esc(src)}" alt="${esc(label)}" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty');this.remove()"></div>`;
+    return `<div class="pg-photo" data-label="${esc(label)}"><img src="${esc(src)}" alt="${esc(PHOTO_ALT[src] || label)}"${PHOTO_FOCUS[src] ? ` style="object-position:${PHOTO_FOCUS[src]}"` : ""} loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty');this.remove()"></div>`;
   }
 
   function leftHTML(s, i) {
@@ -88,7 +112,7 @@
   function itemHTML(it) {
     const src = DISH_PHOTOS[it.n];
     const thumb = src
-      ? `<button type="button" class="bk-thumb" data-zoom="${esc(src)}" data-name="${esc(it.n)}" data-price="${esc(it.p)}" data-desc="${esc(it.d)}" aria-label="Voir la photo : ${esc(it.n)}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.closest('.bk-thumb').remove()"></button>`
+      ? `<button type="button" class="bk-thumb" data-zoom="${esc(src)}" data-name="${esc(it.n)}" data-price="${esc(it.p)}" data-desc="${esc(it.d)}" aria-label="Voir la photo : ${esc(it.n)}"><img src="${esc(src)}" alt="${esc(it.n)}" loading="lazy" onerror="this.closest('.bk-thumb').remove()"></button>`
       : "";
     return `<li class="bk-item" data-item data-s="${esc(norm(it.n + " " + it.d))}">${thumb}<div class="bk-body"><div class="bk-row"><h4>${esc(it.n)}</h4><span class="leader" aria-hidden="true"></span><span class="price">${esc(it.p)}</span></div><p>${esc(it.d)}</p></div></li>`;
   }

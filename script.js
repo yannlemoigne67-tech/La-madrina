@@ -132,15 +132,25 @@ const segFills = Array.from(document.querySelectorAll("#stepProgress .segs i"));
 const scrollHints = Array.from(document.querySelectorAll(".scroll-hint"));
 
 const steps = [
-  { max: 0.25, tag: "01 · L'ambiance", title: "Bienvenue à La Madrina", desc: "Nouasseur, Casablanca · Ouvert tous les jours de 12h00 à 23h30." },
-  { max: 0.55, tag: "02 · Pizzas", title: "Pizzas de la Carte (35 à 80 DH)", desc: "Margherita, 4 Fromaggi, Tartufo, Burrata et créations maison." },
-  { max: 0.80, tag: "03 · Antipasti & Risotto", title: "Entrées, Panuozzo & Risotti", desc: "Bruschettas, salades, panuozzo et risottos à la truffe ou Maré." },
-  { max: 1.01, tag: "04 · Pâtes & Desserts", title: "Pâtes, Plats Chauds & Desserts", desc: "Spaghetti, linguini, tagliatelles, plats chauds et desserts." }
+  { tag: "01 · Salle & Ambiance", title: "La Madrina", desc: "Table italienne chaleureuse à Nouasseur · 12h00 – 23h30." },
+  { tag: "02 · Pizzas", title: "Pizzas de la carte", desc: "Margherita, 4 Fromaggi, Tartufo ou Burrata, préparées à la commande." },
+  { tag: "03 · Entrées", title: "Antipasti & Salades", desc: "Salades composées et entrées italiennes, pour bien commencer le repas." }
 ];
 
-// Image 0 = hero-salle.jpg (si présente), puis frame_0001.webp → frame_0396.webp (à la racine)
-const SCROLL_FRAMES_COUNT = 396;
+// Image 0 = hero-salle.jpg (si présente), puis les images conservées à la racine.
+// Images supprimées : 288 à 322 et 359 à 396  →  il reste 1–287 et 323–358.
+// Si tu supprimes d'autres images, modifie seulement cette liste.
+const FRAME_RANGES = [[1, 287], [323, 358]];
+const FRAME_NUMBERS = [];
+FRAME_RANGES.forEach(([from, to]) => { for (let f = from; f <= to; f++) FRAME_NUMBERS.push(f); });
+const SCROLL_FRAMES_COUNT = FRAME_NUMBERS.length;
 const TOTAL_ITEMS = SCROLL_FRAMES_COUNT + 1;
+
+// Fin de chaque étape, exprimée en numéro d'image : salle jusqu'à 66, pizzas jusqu'à 287, puis salade
+const STEP_END_FRAMES = [66, 287];
+const itemEnd = (f) => FRAME_NUMBERS.filter((x) => x <= f).length; // position (1 = première image) de la dernière image <= f
+const STEP_BOUNDS = [0, ...STEP_END_FRAMES.map(itemEnd), SCROLL_FRAMES_COUNT];
+
 const images = new Array(TOTAL_ITEMS).fill(null);
 const loadedFlags = new Array(TOTAL_ITEMS).fill(false);
 let targetItemIndex = 0;
@@ -150,7 +160,7 @@ let lastScrollY = 0;
 
 function getItemSrc(itemIndex) {
   if (itemIndex === 0) return "hero-salle.jpg";
-  const num = String(itemIndex).padStart(4, "0");
+  const num = String(FRAME_NUMBERS[itemIndex - 1]).padStart(4, "0");
   return `frame_${num}.webp`;
 }
 
@@ -271,16 +281,17 @@ function updateScrollUI() {
     }
     drawItem(targetItemIndex);
 
-    const activeIdx = steps.findIndex((s) => stageProgress <= s.max);
-    const stepIndex = activeIdx === -1 ? steps.length - 1 : activeIdx;
+    // Étape active d'après l'image affichée
+    let stepIndex = 0;
+    for (let i = 1; i < steps.length; i++) if (itemIdx > STEP_BOUNDS[i]) stepIndex = i;
     setStepTexts(steps[stepIndex]);
 
-    // Indicateur de progression : 4 segments qui se remplissent
+    // Indicateur de progression : un segment par étape, qui se remplit
     segFills.forEach((fill, i) => {
-      const v = Math.min(Math.max(stageProgress * 4 - i, 0), 1);
+      const v = Math.min(Math.max((itemIdx - STEP_BOUNDS[i]) / (STEP_BOUNDS[i + 1] - STEP_BOUNDS[i]), 0), 1);
       fill.style.transform = `scaleX(${v})`;
     });
-    if (stepCount) stepCount.textContent = `0${stepIndex + 1} / 04`;
+    if (stepCount) stepCount.textContent = `0${stepIndex + 1} / 0${steps.length}`;
     stepProgress?.setAttribute("aria-valuenow", String(stepIndex + 1));
   }
 }

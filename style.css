@@ -854,6 +854,31 @@ html[data-theme="light"] .error-msg {
     color: #000;
   }
 }
-```[cite: 12]
-
-Une fois `sommaire.jpg`, `carte.js`, `script.js` et `style.css` envoyés sur GitHub, fais `Ctrl + F5` (ou `Ctrl + Shift + R`) pour voir les changements. Tu veux qu'on passe ensuite à la préparation de ton compte dédié et de ton message pour La Madrina ?
+/* ───────── Correctif menu mobile ouvert ─────────
+   L'en-tête est une « pilule » (coins à 999px) : quand le menu s'ouvre il devient haut
+   et se transforme en ellipse qui rogne le texte. On passe à des coins arrondis normaux,
+   avec un fond plein pour que le menu reste lisible par-dessus la page. */
+@media (max-width: 860px) {
+  .site-header {
+    transition: transform 0.3s ease, border-radius 0.2s ease;
+  }
+  .site-header:has(.nav-mobile.is-open) {
+    border-radius: 24px;
+    background: var(--surface-solid);
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+  }
+  .nav-mobile {
+    padding: 8px 20px 18px;
+    gap: 0;
+  }
+  .nav-mobile a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile a:last-child {
+    border-bottom: 0;
+  }
+}
