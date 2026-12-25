@@ -68,6 +68,48 @@
   const isMobile = () => matchMedia("(max-width: 860px)").matches;
   const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
+  /* ───────── Photos : si le fichier n'est pas trouvé, on essaie d'autres noms ─────────
+     Ex. « pizzas.png » introuvable → pizzas.jpg, pizzas.jpeg, pizzas.webp, Pizzas.png…,
+     puis les mêmes dans le dossier plats/. Si rien n'existe, le panneau bordeaux s'affiche. */
+  const EXTS = ["png", "jpg", "jpeg", "webp"];
+  function candidates(src) {
+    const m = /^(.*\/)?([^\/]+)\.([A-Za-z]+)$/.exec(src);
+    if (!m) return [src];
+    const dir = m[1] || "", base = m[2];
+    const dirs = [...new Set([dir, "", "plats/"])];
+    const bases = [...new Set([base, base.charAt(0).toUpperCase() + base.slice(1)])];
+    const out = [src];
+    dirs.forEach((d) => bases.forEach((b) => EXTS.forEach((e) => out.push(`${d}${b}.${e}`))));
+    return [...new Set(out)];
+  }
+  const resolvedPhoto = {};
+  const failedPhoto = new Set();
+
+  root.addEventListener("load", (e) => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.dataset.orig && !resolvedPhoto[img.dataset.orig]) {
+      resolvedPhoto[img.dataset.orig] = img.getAttribute("src");
+      if (img.getAttribute("src") !== img.dataset.orig) console.info(`[carte] photo trouvée : ${img.dataset.orig} → ${img.getAttribute("src")}`);
+    }
+  }, true);
+
+  root.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.dataset.orig) return;
+    const orig = img.dataset.orig;
+    const known = resolvedPhoto[orig];
+    if (known && img.getAttribute("src") !== known) { img.src = known; return; }
+    if (!failedPhoto.has(orig)) {
+      const list = img._cands || (img._cands = candidates(orig));
+      img._idx = (img._idx || 0) + 1;
+      if (img._idx < list.length) { img.src = list[img._idx]; return; }
+      failedPhoto.add(orig);
+      console.warn(`[carte] photo introuvable : ${orig} (vérifie le nom du fichier dans ton dépôt)`);
+    }
+    const ph = img.closest(".pg-photo");
+    if (ph) { ph.classList.add("is-empty"); img.remove(); } else { img.closest(".bk-thumb")?.remove(); }
+  }, true);
+
   /* ───────── Pages (une "double page" = gauche + droite) ───────── */
   const spreads = [{ kind: "toc", id: "sommaire", label: "Sommaire" }];
   MENU.forEach((cat) => {
@@ -89,7 +131,7 @@
 
   function photoHTML(src, label) {
     if (!src) return `<div class="pg-photo is-empty" data-label="${esc(label)}"></div>`;
-    return `<div class="pg-photo" data-label="${esc(label)}"><img src="${esc(src)}" alt="${esc(PHOTO_ALT[src] || label)}"${PHOTO_FOCUS[src] ? ` style="object-position:${PHOTO_FOCUS[src]}"` : ""} loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty');this.remove()"></div>`;
+    return `<div class="pg-photo" data-label="${esc(label)}"><img src="${esc(src)}" data-orig="${esc(src)}" alt="${esc(PHOTO_ALT[src] || label)}"${PHOTO_FOCUS[src] ? ` style="object-position:${PHOTO_FOCUS[src]}"` : ""} loading="lazy" decoding="async"></div>`;
   }
 
   function leftHTML(s, i) {
@@ -112,7 +154,7 @@
   function itemHTML(it) {
     const src = DISH_PHOTOS[it.n];
     const thumb = src
-      ? `<button type="button" class="bk-thumb" data-zoom="${esc(src)}" data-name="${esc(it.n)}" data-price="${esc(it.p)}" data-desc="${esc(it.d)}" aria-label="Voir la photo : ${esc(it.n)}"><img src="${esc(src)}" alt="${esc(it.n)}" loading="lazy" onerror="this.closest('.bk-thumb').remove()"></button>`
+      ? `<button type="button" class="bk-thumb" data-zoom="${esc(src)}" data-name="${esc(it.n)}" data-price="${esc(it.p)}" data-desc="${esc(it.d)}" aria-label="Voir la photo : ${esc(it.n)}"><img src="${esc(src)}" data-orig="${esc(src)}" alt="${esc(it.n)}" loading="lazy"></button>`
       : "";
     return `<li class="bk-item" data-item data-s="${esc(norm(it.n + " " + it.d))}">${thumb}<div class="bk-body"><div class="bk-row"><h4>${esc(it.n)}</h4><span class="leader" aria-hidden="true"></span><span class="price">${esc(it.p)}</span></div><p>${esc(it.d)}</p></div></li>`;
   }

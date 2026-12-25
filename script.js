@@ -7,11 +7,11 @@ if (updatedEl) {
   });
 }
 
-// Thème sombre par défaut + option thème clair
+// Thème clair par défaut + option thème sombre
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
-let savedTheme = "dark";
-try { savedTheme = localStorage.getItem("madrina_theme") || "dark"; } catch {}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("madrina_theme") || "light"; } catch {}
 htmlEl.setAttribute("data-theme", savedTheme);
 
 themeToggle?.addEventListener("click", () => {
