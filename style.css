@@ -660,6 +660,9 @@ html[data-theme="light"] .error-msg {
 
 /* Fenêtre mentions légales */
 .legal-dialog {
+  position: fixed; /* sinon .liquid-glass impose relative */
+  inset: 0;
+  height: fit-content;
   margin: auto;
   width: min(560px, 92vw);
   max-height: 86vh;

@@ -61,7 +61,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="carte.css?v=2" />
   <style>
     /* Titre de la vidéo sur mobile (un seul <h1> par page : voir plus bas) */
@@ -86,7 +86,7 @@
     <div class="header-inner">
       <a href="#" class="logo" aria-label="Accueil La Madrina">
         <span class="logo-badge">
-          <img src="logo-madrina.jpg" alt="" width="98" height="24" class="logo-img" onerror="this.style.display='none'" />
+          <img src="logo-madrina.jpg" alt="" width="98" height="24" class="logo-img" onerror="this.parentElement.style.display='none'" />
         </span>
         <span>La Madrina</span>
       </a>
@@ -214,21 +214,21 @@
         <section>
         <h3>Pizzas</h3>
         <ul>
-          <li><span class="cs-name">Pizza Margherita</span><span class="cs-price">35 DH</span><span class="cs-desc">Sauce tomate, mozzarelle et pesto.</span></li>
-          <li><span class="cs-name">Pizza Caprese</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, stracciatella, parmesan, pignons de pin et tomate cerise.</span></li>
-          <li><span class="cs-name">Pizza 4 Fromaggi</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, parmesan, ricotta et bleu.</span></li>
-          <li><span class="cs-name">Pizza Burrata</span><span class="cs-price">80 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, burrata, roquette, tomate cerise, pesto et crème balsamique.</span></li>
-          <li><span class="cs-name">Pizza Verdura</span><span class="cs-price">50 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, courgette, aubergine, tomate cerise, épinard, roquette et pesto.</span></li>
-          <li><span class="cs-name">Pizza Regina</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, jambon, champignons et sauce pesto.</span></li>
-          <li><span class="cs-name">Pizza La Madrina</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, gorgonzola, épinards, champignons et pignons de pin.</span></li>
-          <li><span class="cs-name">Pizza Greck</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, fromage feta, tomates séchées, épinards et champignons.</span></li>
-          <li><span class="cs-name">Pizza Pollo</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, blanc de poulet, champignons, oignons et tomate cerise.</span></li>
-          <li><span class="cs-name">Pizza Peppéroni</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, peppéroni, champignons, ricotta et sauce crème balsamique.</span></li>
-          <li><span class="cs-name">Pizza Carnivora</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, viande hachée, champignons, oignons et tomate cerise.</span></li>
-          <li><span class="cs-name">Pizza Tonato</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, thon, oignons, olive noire et pesto.</span></li>
-          <li><span class="cs-name">Pizza Marinara</span><span class="cs-price">70 DH</span><span class="cs-desc">Sauce tomate, mozzarelle, gambas, calamars, moules et pesto.</span></li>
-          <li><span class="cs-name">Pizza Salmone</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, saumon fumé et tomate cerise.</span></li>
-          <li><span class="cs-name">Pizza Tartufo</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarelle, crème de truffe, champignons et roquette.</span></li>
+          <li><span class="cs-name">Pizza Margherita</span><span class="cs-price">35 DH</span><span class="cs-desc">Sauce tomate, mozzarella et pesto.</span></li>
+          <li><span class="cs-name">Pizza Caprese</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, mozzarella, stracciatella, parmesan, pignons de pin et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza 4 Formaggi</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarella, parmesan, ricotta et bleu.</span></li>
+          <li><span class="cs-name">Pizza Burrata</span><span class="cs-price">80 DH</span><span class="cs-desc">Sauce tomate, mozzarella, burrata, roquette, tomate cerise, pesto et crème balsamique.</span></li>
+          <li><span class="cs-name">Pizza Verdura</span><span class="cs-price">50 DH</span><span class="cs-desc">Sauce tomate, mozzarella, courgette, aubergine, tomate cerise, épinard, roquette et pesto.</span></li>
+          <li><span class="cs-name">Pizza Regina</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, mozzarella, jambon, champignons et sauce pesto.</span></li>
+          <li><span class="cs-name">Pizza La Madrina</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarella, gorgonzola, épinards, champignons et pignons de pin.</span></li>
+          <li><span class="cs-name">Pizza Grecque</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce tomate, mozzarella, fromage feta, tomates séchées, épinards et champignons.</span></li>
+          <li><span class="cs-name">Pizza Pollo</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce blanche, mozzarella, blanc de poulet, champignons, oignons et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza Peppéroni</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarella, peppéroni, champignons, ricotta et sauce crème balsamique.</span></li>
+          <li><span class="cs-name">Pizza Carnivora</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce tomate, mozzarella, viande hachée, champignons, oignons et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza Tonato</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, mozzarella, thon, oignons, olive noire et pesto.</span></li>
+          <li><span class="cs-name">Pizza Marinara</span><span class="cs-price">70 DH</span><span class="cs-desc">Sauce tomate, mozzarella, gambas, calamars, moules et pesto.</span></li>
+          <li><span class="cs-name">Pizza Salmone</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce blanche, mozzarella, saumon fumé et tomate cerise.</span></li>
+          <li><span class="cs-name">Pizza Tartufo</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, mozzarella, crème de truffe, champignons et roquette.</span></li>
         </ul>
         </section>
         <section>
@@ -249,12 +249,12 @@
           <li><span class="cs-name">Rigatoni Pesto Bacon</span><span class="cs-price">60 DH</span><span class="cs-desc">Sauce crème pesto, bacon de bœuf, croûtons, parmesan et ciboulette.</span></li>
           <li><span class="cs-name">Penne Pollo</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce crème champignons, poulet, parmesan et noix de muscade.</span></li>
           <li><span class="cs-name">Penne Pesto Gambas</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce crème pesto, gambas et parmesan.</span></li>
-          <li><span class="cs-name">Rigatoni Quatro Fromaggi à la Truffe</span><span class="cs-price">70 DH</span><span class="cs-desc">Sauce blanche, crème de truffe, gorgonzola, gruyère, parmesan et bleu.</span></li>
+          <li><span class="cs-name">Rigatoni Quattro Formaggi à la Truffe</span><span class="cs-price">70 DH</span><span class="cs-desc">Sauce blanche, crème de truffe, gorgonzola, gruyère, parmesan et bleu.</span></li>
           <li><span class="cs-name">Tagliatelles La Madrina</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce blanche, ricotta, épinards, fromage bleu et pignons de pin.</span></li>
           <li><span class="cs-name">Linguini Scampi &amp; Salmon</span><span class="cs-price">85 DH</span><span class="cs-desc">Sauce blanche, gambas, saumon fumé, épinards, ail et ciboulette.</span></li>
           <li><span class="cs-name">Spaghetti à l'Encre de Seiche aux Gambas</span><span class="cs-price">70 DH</span><span class="cs-desc">Gambas, dés de tomates, huile d'olive, ail, parmesan et ciboulette.</span></li>
           <li><span class="cs-name">Linguini Frutti Mare</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce blanche, gambas, calamars, moules et parmesan.</span></li>
-          <li><span class="cs-name">Tagliatelles Gamberretti</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce tomate, gambas, parmesan, persil, ciboulette et ail.</span></li>
+          <li><span class="cs-name">Tagliatelles Gamberetti</span><span class="cs-price">65 DH</span><span class="cs-desc">Sauce tomate, gambas, parmesan, persil, ciboulette et ail.</span></li>
           <li><span class="cs-name">Linguini Salmone</span><span class="cs-price">75 DH</span><span class="cs-desc">Sauce rosée, saumon fumé, épinards et parmesan.</span></li>
           <li><span class="cs-name">Fusilli Thon</span><span class="cs-price">55 DH</span><span class="cs-desc">Sauce tomate, thon, olive noire et parmesan.</span></li>
         </ul>
@@ -337,9 +337,9 @@
   <footer class="site-footer container">
     <div class="footer-brand">
       <span class="logo-badge logo-badge--sm">
-        <img src="logo-madrina.jpg" alt="Logo La Madrina" width="98" height="24" class="footer-logo-img" onerror="this.style.display='none'" />
+        <img src="logo-madrina.jpg" alt="Logo La Madrina" width="98" height="24" class="footer-logo-img" onerror="this.parentElement.style.display='none'" />
       </span>
-      <p>La Madrina · Nouasseur, Casablanca · Mis à jour le <span id="lastUpdated"></span></p>
+      <p>La Madrina · Nouasseur, Casablanca · Mis à jour le <time datetime="2026-12-26">26 décembre 2026</time></p>
     </div>
     <div class="footer-links">
       <button type="button" class="link-btn" data-open-legal>Mentions légales &amp; confidentialité</button>
@@ -365,7 +365,7 @@
     <a href="#contact-section" class="float-btn wa-btn">Réserver</a>
   </div>
 
-  <script src="script.js?v=5"></script>
-  <script src="carte.js?v=2"></script>
+  <script src="script.js?v=7"></script>
+  <script src="carte.js?v=3"></script>
 </body>
 </html>

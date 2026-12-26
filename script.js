@@ -1,12 +1,3 @@
-const updatedEl = document.getElementById("lastUpdated");
-if (updatedEl) {
-  updatedEl.textContent = new Date().toLocaleDateString("fr-FR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
-}
-
 // Thème clair par défaut + option thème sombre
 const htmlEl = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
@@ -133,11 +124,11 @@ const scrollHints = Array.from(document.querySelectorAll(".scroll-hint"));
 
 const steps = [
   { tag: "01 · Salle & Ambiance", title: "La Madrina", desc: "Table italienne chaleureuse à Nouasseur · 12h00 – 23h30." },
-  { tag: "02 · Pizzas", title: "Pizzas de la carte", desc: "Margherita, 4 Fromaggi, Tartufo ou Burrata, préparées à la commande." },
+  { tag: "02 · Pizzas", title: "Pizzas de la carte", desc: "Margherita, 4 Formaggi, Tartufo ou Burrata, préparées à la commande." },
   { tag: "03 · Entrées", title: "Antipasti & Salades", desc: "Salades composées et entrées italiennes, pour bien commencer le repas." }
 ];
 
-// Image 0 = hero-salle.jpg (si présente), puis les images conservées à la racine.
+// Image 0 = photo nette de la salle (hero-salle.jpg), puis les images conservées à la racine.
 // Images supprimées : 288 à 322 et 359 à 396  →  il reste 1–287 et 323–358.
 // Si tu supprimes d'autres images, modifie seulement cette liste.
 const FRAME_RANGES = [[1, 287], [323, 358]];
