@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://VOTRE-DOMAINE/sitemap.xml
+Sitemap: https://la-madrina.yann-lemoigne67.workers.dev/sitemap.xml
